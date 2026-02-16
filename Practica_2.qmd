@@ -1,0 +1,85 @@
+---
+title: "Práctica: Geoportales y Servicios Web"
+author: "Valentina Ramírez Loaiza (valramirezlo@unal.edu.co)"
+date: "16 de febrero 2026"
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: cosmo
+  pdf:
+    toc: true
+    toc-title: "Contenido"
+    number-sections: true
+    documentclass: scrreprt
+    geometry:
+      - top=25mm
+      - left=25mm
+      - right=25mm
+      - bottom=25mm
+    colorlinks: true
+---
+
+# Introducción
+
+En esta práctica se integraron datos geográficos locales y servicios remotos con el objetivo de conocer los diferentes geoportales y geoservicios que ofrecen, así como entender la utilidad de cada uno dentro de un entorno SIG.
+Se consultaron geoportales y plataformas oficiales de entidades como la **Unidad de Planificación Rural Agropecuaria (UPRA)**, el **Instituto Geográfico Agustín Codazzi (IGAC)** y el **Sistema de Información para la Planificación Rural Agropecuaria (SIPRA)** de la UPRA. A partir de estos recursos, se accedió a diferentes geoservicios como: **WMS** (Web Map Service), **WFS** (Web Feature Service) y **WCS** (Web Coverage Service) y archivos vectorailes y raster como un **Shapefile** y un **GeoTIFF**.
+Finalmente, se generó un mapa en **QGIS**, a paritr de capas obtenidas de las fuentes anteriormente mencionadas. 
+
+# Tabla de Fuentes
+
+A continuación se detallan las fuentes utilizadas:
+
+| # | Tipo     | Nombre                         | URL o ruta del archivo local                                                                 | Nombre archivo local          | Sistema de coordenadas     |
+|---|----------|------------------------------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------|----------------------------------|
+| 1 | WMS      | Uso del suelo: Aptitud para la siembra de cultivos de Arroz Secano (Oryza sativa L.)         | https://geoservicios.upra.gov.co/arcgis/services/aptitud_uso_suelo/aptitud_arroz_secano/MapServer/WMSServer   | -                                       | EPSG:4326 (WGS84)   |
+| 2 | WFS      | UPRA - Restricciones Frontera Agropecuaria       | https://geoservicios.upra.gov.co/arcgis/services/ordenamiento_productivo/restricciones_frontera/MapServer/WFSServer | -                                         | EPSG:4326 (WGS84)        |
+| 3 | WCS      | Ortofoto del municipio de La Montañita, Caquetá           | https://mapas2.igac.gov.co/image/services/orto/orto18410lamontanita/ImageServer/WCSServer?request=GetCapabilities&service=WCS                           | -                                         | EPSG:4326 (WGS84)                        |
+| 4 | Shapefile| Aptitud del cultivo de Cacao (Theobroma cacao L. ) en el municipio Agrado, Huila                           | Descargado desde https://sipra.upra.gov.co/nacional → Exportar capa                                 | Aptitud_Cacao_Dic2019.shp                 | EPSG:4326 (WGS84)                      |
+| 5 | GeoTIFF  | Modelo Digital de Terreno. Departamento de Cundinamarca. Municipio de Bogotá D.C. Resolución 5 m. Año 2014      | Descargado desde https://www.colombiaenmapas.gov.co/#                       | DTM_Catastro_EPSG4686.tif                | EPSG:4326 (WGS84)                       |
+
+
+# Productos Cartográficos
+
+Se generó un mapa con la primera fuente (Uso del suelo: Aptitud para la siembra de cultivos de Arroz Secano (Oryza sativa L.)).
+
+## Mapa generado en QGIS
+
+![Mapa QGIS](/mapas/mapa_qgis.pdf){width=100%}
+
+*Figura 1: Mapa exportado desde QGIS (PDF incrustado). Título sugerido: "Zonificación de Aptitud para el Cultivo de Arroz Secano en Colombia "*
+
+
+# Cuestionario de Análisis
+
+## ¿Qué archivos/servicios permiten la edición de geometrías directamente?
+ 
+- **Shapefile** (local, editable en QGIS o ArcGIS Pro).  
+- **WFS**.  
+
+## ¿Cuáles permiten acceso a la tabla de atributos? Describe tres campos de uno de ellos.
+
+Permiten acceso completo a la tabla de atributos:  
+- **WFS**
+- **Shapefile** 
+
+**Ejemplo de tres campos (WFS, Restricciones Frontera Agropecuaria  )**:  
+- **Municipio**: lista de municipios.  
+- **Departamento**: departamentos a los que pertenece dichos municipios.  
+- **Code_depart**: código que representa el departamento.
+
+## ¿En qué casos fue posible cambiar la simbología desde el software cliente?
+
+Fue posible cambiar simbología completa en:  
+- **Shapefile** y **GeoTIFF**.  
+- **WFS**
+
+## ¿Por qué es preferible usar un WFS sobre un Shapefile descargado en proyectos a largo plazo?
+
+Usar **WFS** es preferible porque:  
+- Se puede acceder a la **versión más actualizada** de los datos.  
+- Evita duplicación y problemas de sincronización/versionado.  
+- Reduce almacenamiento local. 
+- En un Shapefile descargado, si los datos cambian, hay que redescargar manualmente.
+
+
